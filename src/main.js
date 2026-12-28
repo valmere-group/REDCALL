@@ -102,9 +102,9 @@ if (demoForm) {
   })
 }
 
-/* Homepage film. It plays once and stops on its end card, where the film draws a "Request a
-   demo" button; a real link is laid over that button so it works. Visitors who ask for reduced
-   motion get the still poster and a play control, and no scroll animation. */
+/* Homepage film. It plays once, muted, and stays on its last frame, the end card, where the film
+   draws a "Request a demo" button; a real link is laid over that button so it works. Visitors who
+   ask for reduced motion get the still poster and a play control, and no scroll animation. */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const heroVideo = document.querySelector('[data-hero-video]')
@@ -113,37 +113,38 @@ const replayButton = document.querySelector('[data-hero-replay]')
 const filmCta = document.querySelector('[data-film-cta]')
 
 /* Where each film draws its end-card button, as fractions of the frame (left, top, right, bottom),
-   and when it appears. Measured from the files; update if the films change. */
+   and how many seconds before the end it appears. Measured from the files; update if they change. */
 const END_BUTTON = {
-  desktop: [0.395, 0.695, 0.605, 0.8],
+  desktop: [0.425, 0.705, 0.575, 0.787],
   mobile: [0.275, 0.548, 0.73, 0.62],
 }
-const END_BUTTON_FROM = 25.5
+const END_BUTTON_LEAD = 3
+const START_VOLUME = 0.4
 
 if (heroVideo) {
-  const holdAt = Number(heroVideo.dataset.holdAt) || 0
-  let held = false
+  let unmutedOnce = false
 
-  /* Portrait screens (phones, and tablets held upright) get the 9:16 film, everything else the
-     16:9 one. Chosen here rather than with <source media>, and swapped when the screen rotates or
-     is resized across the line. */
-  const phone = window.matchMedia('(orientation: portrait)')
+  /* Wide landscape screens (at least 768px wide) get the wide film, phones and upright tablets
+     the 9:16 one. Only the chosen file is loaded, and it is swapped when the screen rotates or is
+     resized across the line. */
+  const wide = window.matchMedia('(min-width: 768px) and (orientation: landscape)')
+  const atEnd = () => heroVideo.ended || (heroVideo.duration && heroVideo.currentTime >= heroVideo.duration - 0.1)
   const useSource = () => {
-    const kind = phone.matches ? 'mobile' : 'desktop'
+    const kind = wide.matches ? 'desktop' : 'mobile'
     if (heroVideo.dataset.kind === kind) return
     const wasPlaying = heroVideo.dataset.kind && !heroVideo.paused
-    const wasHeld = held
+    const wasDone = heroVideo.dataset.kind && atEnd()
     heroVideo.dataset.kind = kind
     heroVideo.poster = heroVideo.dataset[kind === 'mobile' ? 'posterMobile' : 'posterDesktop']
     heroVideo.src = heroVideo.dataset[kind === 'mobile' ? 'srcMobile' : 'srcDesktop']
-    /* A film already stopped on its end card stays there in the new size, without autoplaying. */
-    if (wasHeld) heroVideo.autoplay = false
+    /* A film that already reached its end card stays there in the new size, without playing again. */
+    if (wasDone) heroVideo.autoplay = false
     heroVideo.load()
-    if (wasHeld) {
+    if (wasDone) {
       heroVideo.addEventListener(
         'loadedmetadata',
         () => {
-          heroVideo.currentTime = holdAt
+          heroVideo.currentTime = Math.max(0, heroVideo.duration - 0.05)
           heroVideo.pause()
         },
         { once: true },
@@ -178,20 +179,16 @@ if (heroVideo) {
     filmCta.setAttribute('aria-hidden', String(!live))
   }
 
+  heroVideo.loop = false
   heroVideo.addEventListener('timeupdate', () => {
-    const t = heroVideo.currentTime
-    setCtaLive(t >= END_BUTTON_FROM)
-    /* The file fades to black at the very end, so stop on the lit end card and stay there. */
-    if (!held && holdAt && t >= holdAt) {
-      held = true
-      heroVideo.pause()
-    }
+    const d = heroVideo.duration
+    setCtaLive(Boolean(d) && heroVideo.currentTime >= d - END_BUTTON_LEAD)
   })
+  heroVideo.addEventListener('ended', () => setCtaLive(true))
   heroVideo.addEventListener('loadedmetadata', placeCta)
   window.addEventListener('resize', placeCta)
 
   const restart = () => {
-    held = false
     setCtaLive(false)
     heroVideo.currentTime = 0
     heroVideo.play().catch(() => {})
@@ -203,14 +200,14 @@ if (heroVideo) {
     heroVideo.controls = true
   }
   useSource()
-  phone.addEventListener('change', () => {
+  wide.addEventListener('change', () => {
     useSource()
     placeCta()
   })
 
   if (!reducedMotion) {
-    /* Sound starts off. The icon shows the current state and swaps when it changes. Turning sound
-       on after the film has stopped plays it again from the start. */
+    /* Sound starts off. The first time it is turned on the volume starts at 40%. The icon shows the
+       current state. Turning sound on after the film has ended plays it again from the start. */
     if (soundButton) {
       const showState = () => {
         const muted = heroVideo.muted
@@ -218,8 +215,12 @@ if (heroVideo) {
         soundButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off')
       }
       soundButton.addEventListener('click', () => {
+        if (heroVideo.muted && !unmutedOnce) {
+          heroVideo.volume = START_VOLUME
+          unmutedOnce = true
+        }
         heroVideo.muted = !heroVideo.muted
-        if (!heroVideo.muted && (held || heroVideo.ended)) restart()
+        if (!heroVideo.muted && atEnd()) restart()
         else if (heroVideo.paused) heroVideo.play().catch(() => {})
       })
       heroVideo.addEventListener('volumechange', showState)
@@ -277,4 +278,104 @@ if (demos.length && 'IntersectionObserver' in window) {
   demos.forEach((d) => io.observe(d))
 } else {
   demos.forEach((d) => d.classList.add('is-playing'))
+}
+
+// Homepage "Why RedCall": rolling workplace facts. One at a time, a new one every 5 s, always.
+// It pauses only while the column is fully off screen or the tab is hidden. With reduced motion
+// the facts still change, with a plain fade instead of a slide (see the CSS).
+const factsBox = document.querySelector('[data-facts]')
+if (factsBox) {
+  const facts = [...factsBox.querySelectorAll('[data-fact]')]
+  const dots = [...factsBox.querySelectorAll('[data-fact-dot]')]
+  const INTERVAL = 5000
+  const FADE = 500
+  let current = 0
+  let timer = null
+  let onScreen = true
+  let firstCounted = false
+
+  factsBox.classList.add('is-rotating')
+  facts.forEach((f, i) => {
+    if (i !== current) f.setAttribute('aria-hidden', 'true')
+  })
+
+  /* The big number counts up from 0 over 0.8 s each time its fact appears, then stays still.
+     Not with reduced motion. Keeps the original prefix, suffix, commas and decimals. */
+  const COUNT = 800
+  const countUp = (fact) => {
+    const el = fact.querySelector('.fact-num')
+    if (!el || reducedMotion) return
+    const final = el.dataset.final || el.textContent
+    el.dataset.final = final
+    const m = final.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/)
+    if (!m) return
+    const [, pre, num, post] = m
+    const target = parseFloat(num.replace(/,/g, ''))
+    const decimals = (num.split('.')[1] || '').length
+    const commas = num.includes(',')
+    const start = performance.now()
+    const id = (el.countId = (el.countId || 0) + 1)
+    const step = (now) => {
+      if (el.countId !== id) return
+      const t = Math.min(1, (now - start) / COUNT)
+      const value = target * (1 - Math.pow(1 - t, 3))
+      let text = value.toFixed(decimals)
+      if (commas) text = Number(text).toLocaleString('en-AU', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      el.textContent = t < 1 ? pre + text + post : final
+      if (t < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  }
+
+  const show = (next) => {
+    if (next === current) return
+    const prev = facts[current]
+    prev.classList.remove('is-active')
+    prev.classList.add('is-leaving')
+    prev.setAttribute('aria-hidden', 'true')
+    setTimeout(() => prev.classList.remove('is-leaving'), FADE)
+    facts[next].classList.add('is-active')
+    facts[next].removeAttribute('aria-hidden')
+    countUp(facts[next])
+    dots[current].removeAttribute('aria-current')
+    dots[next].setAttribute('aria-current', 'true')
+    current = next
+  }
+
+  const stop = () => {
+    clearInterval(timer)
+    timer = null
+  }
+  // (Re)starts the 5 s count from now, unless the column can't be seen.
+  const run = () => {
+    stop()
+    if (!onScreen || document.hidden) return
+    timer = setInterval(() => show((current + 1) % facts.length), INTERVAL)
+  }
+
+  dots.forEach((dot, i) =>
+    dot.addEventListener('click', () => {
+      show(i)
+      run()
+    }),
+  )
+  document.addEventListener('visibilitychange', run)
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry.isIntersecting
+        if (visible && !firstCounted) {
+          firstCounted = true
+          countUp(facts[current])
+        }
+        if (visible === onScreen && timer) return
+        onScreen = visible
+        run()
+      },
+      { threshold: 0 },
+    ).observe(factsBox)
+  } else {
+    run()
+  }
 }
