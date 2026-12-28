@@ -2979,3 +2979,27 @@ main#main p.trust-text {
     min-height: 2lh;
   }
 }
+
+/* Homepage closing: the demo button with a plain "Ask a question" link beside it. */
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2.25rem;
+}
+.closing .closing-actions .btn-demo {
+  margin-top: 0;
+}
+.closing-ask {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--fg-rgb) / 0.3);
+  text-underline-offset: 0.25em;
+}
+.closing-ask:hover,
+.closing-ask:focus-visible {
+  text-decoration-color: var(--color-brand);
+}
