@@ -11,7 +11,7 @@ Teams that work on site: hotels, offices and warehouses.
 ## How it works
 
 1. Raise it. Anyone on the team taps the alert button three times and picks what's happening: fire, medical, armed threat, lockdown and more.
-2. Everyone knows. Your team is alerted as soon as an alert is raised. On iPhone, once allowed, the first alert can break through silent mode. Loud when people need to move. Silent when noise could put them at risk, with a text message as backup.
+2. Everyone knows. Your team is alerted as soon as an alert is raised. On iPhone and Android, once allowed, the first alert can break through silent mode and Do Not Disturb. Loud when people need to move. Silent when noise could put them at risk, with a text message as backup.
 3. Everyone accounted for. Each person marks themselves safe or not safe. Your team sees who has replied and who needs help. Wardens and Admins send instructions to everyone.
 4. Everything on record. An incident report is emailed to your workplace after the alert ends. It shows who raised it, every reply and chat message, all with times.
 
