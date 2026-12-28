@@ -1520,7 +1520,7 @@ body.home {
   100% { background: transparent; border-color: #3a3a3e; }
 }
 
-/* Step 2: every phone lights up at the same moment. 6s loop. */
+/* Step 2: the whole team is alerted together. 6s loop. */
 .demo-team {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1824,7 +1824,7 @@ main .body-list li,
   white-space: nowrap;
 }
 
-/* Step 4: a full incident report. When the step comes into view the timeline fills in,
+/* Step 4: an incident report. When the step comes into view the timeline fills in,
    one line every 0.25s, then "Report emailed" appears. Plays again each time it comes back
    into view; still and complete with reduced motion. */
 .demo-pdf {
@@ -2533,4 +2533,37 @@ main#main p.demo-thanks-line {
 
 .about-lead {
   max-width: 44rem;
+}
+
+/* Footer: the phone number is for enquiries only. */
+.footer-col-legal address > span.footer-phone-note,
+.footer-phone-note {
+  display: block;
+  min-height: 0;
+  max-width: 16rem;
+  margin-top: -0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+/* How It Works: every animated panel is marked as an example. */
+.demo {
+  position: relative;
+}
+.demo-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-paper);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
