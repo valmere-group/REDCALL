@@ -26,7 +26,7 @@
     <meta property="og:image" content="https://redcall.com.au/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="RedCall: Workplace Emergency Alerts &amp; Response Coordination" />
+    <meta property="og:image:alt" content="RedCall: Staff emergency alerts for workplaces." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://redcall.com.au/og-image.png" />
     <title>About RedCall | Valmere Group, Melbourne</title>
@@ -68,10 +68,11 @@
           <a href="/" class="nav-link">Home</a>
           <a href="/how-it-works" class="nav-link">How It Works</a>
           <a href="/security" class="nav-link">Security</a>
+          <a href="/resources" class="nav-link">Resources</a>
           <a href="/faq" class="nav-link">FAQ</a>
           <a href="/about" class="nav-link" aria-current="page">About</a>
         </nav>
-        <a href="/about#demo" class="btn-nav">Request a demo</a>
+        <a href="/#demo" class="btn-nav">Request a demo</a>
         <button
           type="button"
           data-nav-toggle
@@ -101,9 +102,10 @@
           <li><a href="/" class="nav-link block py-1.5">Home</a></li>
           <li><a href="/how-it-works" class="nav-link block py-1.5">How It Works</a></li>
           <li><a href="/security" class="nav-link block py-1.5">Security</a></li>
+          <li><a href="/resources" class="nav-link block py-1.5">Resources</a></li>
           <li><a href="/faq" class="nav-link block py-1.5">FAQ</a></li>
           <li><a href="/about" class="nav-link block py-1.5" aria-current="page">About</a></li>
-          <li class="pt-3"><a href="/about#demo" class="btn-demo w-full">Request a demo</a></li>
+          <li class="pt-3"><a href="/#demo" class="btn-demo w-full">Request a demo</a></li>
         </ul>
       </nav>
     </header>
@@ -114,6 +116,23 @@
           <span class="label" aria-hidden="true">[ ABOUT ]</span>
           <h1 class="page-title">About RedCall</h1>
           <p class="lead about-lead">RedCall is developed by Valmere Group, an Australian company based in Melbourne. Valmere Group builds security solutions for workplaces. We work directly with the businesses that use our products, and we design around how workplaces really operate.</p>
+        </div>
+      </section>
+
+      <section class="about-block" aria-labelledby="why-title">
+        <div class="container-page">
+          <span class="label" aria-hidden="true">[ WHY WE BUILT IT ]</span>
+          <h2 id="why-title" class="section-title">It started with a real incident.</h2>
+          <p class="about-text">RedCall started after a real incident at a workplace. People panicked, messages went to the wrong places, and no one was sure who was safe.</p>
+          <p class="about-text">An alarm can&rsquo;t explain what is happening, and a group chat gets buried. So we built RedCall to alert the team as soon as an alert is raised, tell people what to do, and show who still needs help.</p>
+        </div>
+      </section>
+
+      <section class="about-block" aria-labelledby="stand-title">
+        <div class="container-page">
+          <span class="label" aria-hidden="true">[ WHAT WE STAND FOR ]</span>
+          <h2 id="stand-title" class="section-title">Built for the people who work there.</h2>
+          <p class="about-text">Many systems in hotels and businesses are built around guests and customers. Few are built around staff. We focus on the people at the front desk, in the kitchen and on the floor: their safety and wellbeing at work. No one should face an emergency alone, and no one should have to give up their privacy to be protected.</p>
           <p class="find-note">RedCall by Valmere Group is not affiliated with any other product named RedCall.</p>
         </div>
       </section>
@@ -124,14 +143,10 @@
           <div class="demo-col">
             <span class="label" aria-hidden="true">[ REQUEST A DEMO ]</span>
             <h2 id="demo-title" class="section-title">See RedCall on your own team.</h2>
-            <p>Leave your details and we&rsquo;ll be in touch within one business day.</p>
+            <p>Leave your details and we reply within one business day.</p>
             <!-- Shown in place of the form once a request goes through. -->
-            <p data-form-success hidden tabindex="-1" role="status" aria-live="polite" class="demo-thanks-line">Thanks. We&rsquo;ll be in touch within one business day.</p>
+            <p data-form-success hidden tabindex="-1" role="status" aria-live="polite" class="demo-thanks-line">Thanks. We reply within one business day.</p>
             <div data-form-shell>
-              <!-- Submissions are delivered by FormSubmit to info@redcall.com.au.
-                   The very first submission triggers a one-time activation email to that
-                   address; the link in it must be clicked before any submission comes through.
-                   JS posts this in the background; without JS it falls back to a normal POST. -->
               <form
                 data-demo-form
                 class="demo-form"
@@ -250,6 +265,7 @@
                 <li><a href="/" class="footer-link">Home</a></li>
                 <li><a href="/how-it-works" class="footer-link">How It Works</a></li>
                 <li><a href="/security" class="footer-link">Security</a></li>
+                <li><a href="/resources" class="footer-link">Resources</a></li>
                 <li><a href="/faq" class="footer-link">FAQ</a></li>
               </ul>
             </div>
@@ -257,7 +273,7 @@
               <h2 class="footer-heading">Company</h2>
               <ul>
                 <li><a href="/about" class="footer-link">About</a></li>
-                <li><a href="/about#demo" class="footer-link">Request a demo</a></li>
+                <li><a href="/#demo" class="footer-link">Request a demo</a></li>
               </ul>
             </div>
             <div class="footer-list">
@@ -277,10 +293,12 @@
               <span>Melbourne VIC, Australia</span>
               <a href="mailto:info@redcall.com.au" class="footer-link">info@redcall.com.au</a>
               <a href="tel:+61489020900" class="footer-link">0489 020 900</a>
+              <span class="footer-phone-note">General enquiries, not emergencies. In an emergency call 000.</span>
             </address>
           </div>
         </div>
-        <p class="footer-copy">&copy; 2026 Valmere Group. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 Valmere Group Pty Ltd.</p>
+        <p class="footer-licence">Workplace safety data &copy; Commonwealth of Australia (Safe Work Australia) and ABS, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       </div>
     </footer>
 
