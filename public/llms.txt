@@ -1,12 +1,12 @@
 # RedCall
 
-> RedCall is a staff alert system for workplaces. Raise an alert in seconds. See who has replied and who needs help.
+> RedCall is a staff emergency alert system for workplaces. Raise an alert in seconds. See who has replied and who needs help.
 
 RedCall is built by Valmere Group in Melbourne, Australia. It is available on iPhone and Android. In an emergency, always call 000 first. RedCall is a back-up tool. It does not replace your emergency plan, trained people or emergency services, it does not replace the building's alarm system, and it does not contact emergency services.
 
 ## Who it is for
 
-Teams that work on site: hotels, offices and warehouses.
+Teams that work on site: hotels, hospitality, retail, offices, healthcare, warehouses.
 
 ## How it works
 

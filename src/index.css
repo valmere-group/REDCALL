@@ -2980,17 +2980,7 @@ main#main p.trust-text {
   }
 }
 
-/* Homepage closing: the demo button with a plain "Ask a question" link beside it. */
-.closing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
-  margin-top: 2.25rem;
-}
-.closing .closing-actions .btn-demo {
-  margin-top: 0;
-}
+/* Homepage closing: "Ask a question" as a small link under the demo form. */
 .closing-ask {
   font-size: 0.9375rem;
   font-weight: 500;
@@ -3002,4 +2992,117 @@ main#main p.trust-text {
 .closing-ask:hover,
 .closing-ask:focus-visible {
   text-decoration-color: var(--color-brand);
+}
+
+/* Every "Request a demo" button on every page, top bar included: the homepage red,
+   darker red only on hover. */
+.btn-demo,
+.demo-submit,
+.btn-nav,
+#mobile-nav .btn-demo {
+  background: #e11d2e;
+}
+.btn-demo:hover,
+.demo-submit:hover,
+.btn-nav:hover,
+#mobile-nav .btn-demo:hover {
+  background: #bd1826;
+}
+
+/* Homepage hero: the demo button with a plain "See how it works" link beside it. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.5rem;
+}
+.hero-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--fg-rgb) / 0.3);
+  text-underline-offset: 0.25em;
+}
+.hero-link:hover,
+.hero-link:focus-visible {
+  text-decoration-color: var(--color-brand);
+}
+
+/* Homepage demo form: one line under the submit button, then the email link. */
+main#main p.demo-note {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.demo-ask {
+  margin-top: 1.25rem;
+}
+
+/* Homepage: links to #demo scroll smoothly, unless reduced motion is on. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.home) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hero on PC with the buttons: a smaller gap above the label keeps at least half
+   of the video in view on first load. */
+@media (min-width: 768px) and (orientation: landscape) {
+  .hero .hero-meta {
+    margin-top: 2rem;
+  }
+}
+
+/* Top menu: the phone-style menu (hamburger) below 1180px wide, so the full menu never
+   crowds the logo or the button. */
+.btn-nav {
+  white-space: nowrap;
+}
+@media (max-width: 1179.98px) {
+  .site-header .primary-nav,
+  .site-header .btn-nav {
+    display: none;
+  }
+  .site-header .nav-toggle {
+    display: inline-flex;
+  }
+  .site-header .mobile-nav[data-open='true'] {
+    display: block;
+  }
+}
+
+/* Homepage demo section: heading and note on the left, form on the right on PC;
+   stacked on phones. The note shows once, in whichever place fits the layout. */
+.home-demo-main {
+  max-width: 520px;
+}
+.demo-simple .home-demo-grid .demo-form {
+  margin-top: 1.5rem;
+}
+main#main p.demo-note-intro {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .home-demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    gap: 4rem;
+    align-items: start;
+  }
+  .demo-simple .home-demo-grid .demo-form,
+  main#main .home-demo-grid p.demo-thanks-line {
+    margin-top: 0;
+  }
+  main#main p.demo-note-intro {
+    display: block;
+    margin-top: 1.5rem;
+    max-width: 30rem;
+    font-size: 1.0625rem;
+  }
+  main#main p.demo-note-form {
+    display: none;
+  }
 }
