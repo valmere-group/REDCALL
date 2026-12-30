@@ -27,6 +27,7 @@ Teams that work on site: hotels, hospitality, retail, offices, healthcare, wareh
 
 - [Home](https://redcall.com.au/)
 - [How It Works](https://redcall.com.au/how-it-works)
+- [For hotels](https://redcall.com.au/hotels): staff emergency alerts for hotel teams, from front desk and housekeeping to kitchen and night shift
 - [Security](https://redcall.com.au/security)
 - [Workplace emergency resources](https://redcall.com.au/resources): plain guides to emergency plans, practice drills and workplace violence, with Australian safety data and links to every state and territory regulator
 - [FAQ](https://redcall.com.au/faq)
