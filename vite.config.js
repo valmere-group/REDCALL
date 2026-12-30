@@ -22,6 +22,7 @@ export default defineConfig({
         security: resolve(root, 'security.html'),
         resources: resolve(root, 'resources.html'),
         getApp: resolve(root, 'get.html'),
+        hotels: resolve(root, 'hotels.html'),
         notFound: resolve(root, '404.html'),
       },
     },
